@@ -1,0 +1,2945 @@
+<?php
+// blackvault.php - Complete Money Flipping Website with Hacker Theme
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Black Vault | Premium Financial Solutions</title>
+    <link rel="icon" type="image/x-icon" href="https://th.bing.com/th/id/OIP.OpMjD5FAxDAx6gvdDyPDfgHaEc?w=180&h=108&c=7&qlt=90&bgcl=a42bf2&r=0&o=6&cb=ucfimg1&pid=13.1">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        /* Reset & Base Styles - Hacker Theme */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --neon-green: #00ff00;
+            --matrix-green: #00ff41;
+            --dark-green: #003b00;
+            --cyber-purple: #8a2be2;
+            --cyber-blue: #0088cc;
+            --terminal-bg: #0a0a0a;
+            --hacker-dark: #000000;
+            --terminal-text: #00ff00;
+            --glow: rgba(0, 255, 0, 0.7);
+            --danger-red: #ff0033;
+            --warning-yellow: #ffcc00;
+            --gold: #FFD700;
+            --silver: #C0C0C0;
+            --bronze: #CD7F32;
+        }
+
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Share+Tech+Mono&family=JetBrains+Mono:wght@300;400;600&display=swap');
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Share Tech Mono', monospace;
+            background: var(--terminal-bg);
+            color: var(--terminal-text);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 255, 0, 0.03) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(0, 255, 0, 0.03) 0%, transparent 20%),
+                linear-gradient(to bottom, transparent 95%, rgba(0, 255, 0, 0.02) 100%);
+            position: relative;
+        }
+
+        /* Matrix Rain Effect */
+        .matrix-rain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            opacity: 0.1;
+        }
+
+        /* Glitch Effect */
+        .glitch {
+            position: relative;
+            animation: glitch 3s infinite;
+        }
+
+        @keyframes glitch {
+            0% { transform: translate(0); }
+            2% { transform: translate(-2px, 2px); }
+            4% { transform: translate(-2px, -2px); }
+            6% { transform: translate(2px, 2px); }
+            8% { transform: translate(2px, -2px); }
+            10% { transform: translate(0); }
+            100% { transform: translate(0); }
+        }
+
+        /* Terminal Cursor */
+        .terminal-cursor {
+            display: inline-block;
+            width: 8px;
+            height: 16px;
+            background-color: var(--neon-green);
+            animation: blink 1s infinite;
+            margin-left: 5px;
+            vertical-align: middle;
+        }
+
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+
+        /* Scan Lines */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                to bottom,
+                transparent 50%,
+                rgba(0, 255, 0, 0.02) 50%
+            );
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.3;
+        }
+
+        /* Welcome Popup */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.98);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .popup-content {
+            background: rgba(0, 0, 0, 0.9);
+            width: 90%;
+            max-width: 700px;
+            border-radius: 0;
+            overflow: hidden;
+            border: 2px solid var(--neon-green);
+            box-shadow: 
+                0 0 20px var(--glow),
+                inset 0 0 20px rgba(0, 255, 0, 0.1);
+            position: relative;
+        }
+
+        .popup-content::before {
+            content: "";
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--neon-green), var(--cyber-purple), var(--neon-green));
+            z-index: -1;
+            animation: borderGlow 3s linear infinite;
+            filter: blur(10px);
+        }
+
+        @keyframes borderGlow {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+
+        .popup-header {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 25px;
+            text-align: center;
+            border-bottom: 1px solid var(--neon-green);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .popup-header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 0, 0.1), transparent);
+            animation: scan 2s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .popup-header h2 {
+            color: var(--neon-green);
+            font-size: 32px;
+            font-weight: 900;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 0 0 10px var(--neon-green);
+        }
+
+        .close-popup {
+            position: absolute;
+            right: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: transparent;
+            color: var(--danger-red);
+            border: 1px solid var(--danger-red);
+            width: 40px;
+            height: 40px;
+            border-radius: 0;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Share Tech Mono', monospace;
+        }
+
+        .close-popup:hover {
+            background: var(--danger-red);
+            color: black;
+            text-shadow: 0 0 10px white;
+        }
+
+        .popup-body {
+            padding: 35px;
+        }
+
+        .popup-image {
+            width: 200px;
+            height: 120px;
+            margin: 0 auto 30px;
+            border: 2px solid var(--neon-green);
+            box-shadow: 0 0 20px var(--glow);
+            filter: hue-rotate(90deg);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .popup-text h3 {
+            color: var(--neon-green);
+            margin-bottom: 25px;
+            font-size: 26px;
+            text-align: center;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+        }
+
+        .popup-text p {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #00ff41;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        .popup-text ul {
+            list-style: none;
+            margin-top: 25px;
+        }
+
+        .popup-text li {
+            padding: 12px 0;
+            color: #00ff88;
+            position: relative;
+            padding-left: 40px;
+            font-size: 16px;
+            border-bottom: 1px solid rgba(0, 255, 0, 0.2);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .popup-text li::before {
+            content: "[✓]";
+            position: absolute;
+            left: 0;
+            color: var(--neon-green);
+            font-weight: bold;
+            animation: blink 1s infinite;
+        }
+
+        .popup-footer {
+            padding: 25px;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.8);
+            border-top: 1px solid var(--neon-green);
+        }
+
+        .confirm-btn {
+            background: transparent;
+            color: var(--neon-green);
+            border: 2px solid var(--neon-green);
+            padding: 18px 50px;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 0;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            width: 100%;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .confirm-btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 0, 0.2), transparent);
+            transition: left 0.6s;
+        }
+
+        .confirm-btn:hover::before {
+            left: 100%;
+        }
+
+        .confirm-btn:hover {
+            background: var(--neon-green);
+            color: black;
+            text-shadow: 0 0 10px black;
+            box-shadow: 0 0 30px var(--neon-green);
+        }
+
+        .disclaimer {
+            font-size: 13px;
+            color: #00aa00;
+            margin-top: 15px;
+            line-height: 1.5;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Telegram Floating Button */
+        .telegram-float {
+            position: fixed;
+            bottom: 35px;
+            left: 35px;
+            background: transparent;
+            color: var(--cyber-blue);
+            text-decoration: none;
+            padding: 18px 28px;
+            border-radius: 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            z-index: 1000;
+            border: 2px solid var(--cyber-blue);
+            transition: all 0.3s;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            backdrop-filter: blur(10px);
+            background: rgba(0, 0, 0, 0.7);
+        }
+
+        .telegram-float:hover {
+            background: var(--cyber-blue);
+            color: black;
+            box-shadow: 0 0 30px var(--cyber-blue);
+            transform: translateY(-5px);
+        }
+
+        .telegram-float i {
+            font-size: 28px;
+        }
+
+        /* Crypto Terminal */
+        .crypto-terminal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            color: var(--neon-green);
+            padding: 12px;
+            z-index: 999;
+            overflow: hidden;
+            border-bottom: 1px solid var(--neon-green);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .terminal-line {
+            white-space: nowrap;
+            animation: terminalTyping 30s linear infinite;
+        }
+
+        @keyframes terminalTyping {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* Header - Hacker Style */
+        .main-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 60px;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 40px;
+            z-index: 1000;
+            border-bottom: 2px solid var(--neon-green);
+            border-left: 2px solid var(--neon-green);
+            border-right: 2px solid var(--neon-green);
+            margin: 0 20px;
+            box-shadow: 0 0 30px rgba(0, 255, 0, 0.3);
+        }
+
+        .logo-img {
+            height: 65px;
+            width: auto;
+            transition: all 0.3s;
+            filter: drop-shadow(0 0 10px var(--neon-green)) hue-rotate(90deg);
+        }
+
+        .logo-img:hover {
+            transform: scale(1.1);
+            filter: drop-shadow(0 0 20px var(--neon-green)) hue-rotate(180deg);
+        }
+
+        .menu {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .menu a {
+            color: var(--neon-green);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 24px;
+            border-radius: 0;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            font-weight: 600;
+            font-size: 15px;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 1px solid transparent;
+        }
+
+        .menu a:hover {
+            border-color: var(--neon-green);
+            background: rgba(0, 255, 0, 0.1);
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Payment Proofs Slider */
+        .payment-proofs-section {
+            padding: 80px 20px;
+            background: black;
+            margin: 40px auto;
+            max-width: 1400px;
+            border: 2px solid var(--neon-green);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .proofs-slider-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            margin-top: 40px;
+        }
+
+        .proofs-slider {
+            display: flex;
+            transition: transform 0.5s ease;
+            width: 100%;
+        }
+
+        .proof-slide {
+            min-width: 100%;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .proof-card {
+            background: rgba(0, 0, 0, 0.9);
+            border: 2px solid var(--neon-green);
+            padding: 30px;
+            display: inline-block;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            box-shadow: 0 0 30px rgba(0, 255, 0, 0.3);
+        }
+
+        .proof-image {
+            width: 300px;
+            height: 300px;
+            margin: 0 auto 20px;
+            border: 2px solid var(--neon-green);
+            box-shadow: 0 0 20px var(--glow);
+            filter: hue-rotate(90deg);
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .proof-image:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px var(--neon-green);
+        }
+
+        .proof-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .proof-amount {
+            color: var(--neon-green);
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-family: 'Orbitron', sans-serif;
+            text-shadow: 0 0 10px var(--neon-green);
+        }
+
+        .proof-details {
+            color: #00ff88;
+            font-size: 18px;
+            margin-bottom: 15px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .proof-status {
+            color: #00ff00;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .proof-slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.7);
+            color: var(--neon-green);
+            border: 2px solid var(--neon-green);
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            z-index: 3;
+        }
+
+        .proof-slider-btn:hover {
+            background: var(--neon-green);
+            color: black;
+            box-shadow: 0 0 20px var(--neon-green);
+        }
+
+        .proof-prev {
+            left: 20px;
+        }
+
+        .proof-next {
+            right: 20px;
+        }
+
+        /* Products Section - Hacker Theme */
+        .products-section {
+            padding: 80px 20px;
+            background: black;
+            margin: 0 auto;
+            max-width: 1400px;
+            border: 2px solid var(--neon-green);
+            position: relative;
+            overflow: hidden;
+            margin-top: 60px;
+        }
+
+        .products-section::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                repeating-linear-gradient(
+                    0deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(0, 255, 0, 0.02) 2px,
+                    rgba(0, 255, 0, 0.02) 4px
+                );
+            pointer-events: none;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-header h2 {
+            font-size: 3.2rem;
+            color: var(--neon-green);
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .section-header h2::after {
+            content: "";
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--neon-green), transparent);
+        }
+
+        .section-header p {
+            color: #00ff88;
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 30px auto 0;
+            line-height: 1.6;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 35px;
+            margin-bottom: 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .product-card {
+            background: rgba(0, 0, 0, 0.9);
+            border: 2px solid var(--neon-green);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 40px rgba(0, 255, 0, 0.5);
+            border-color: var(--matrix-green);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 0, 0, 0.9);
+            color: var(--danger-red);
+            padding: 8px 20px;
+            font-size: 13px;
+            font-weight: 700;
+            z-index: 2;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 1px solid var(--danger-red);
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .product-image {
+            position: relative;
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+            filter: brightness(0.8) sepia(1) hue-rotate(90deg);
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.15);
+        }
+
+        .product-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .product-card:hover .product-overlay {
+            opacity: 1;
+        }
+
+        .quick-view {
+            background: transparent;
+            color: var(--neon-green);
+            border: 2px solid var(--neon-green);
+            padding: 14px 28px;
+            cursor: pointer;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .quick-view:hover {
+            background: var(--neon-green);
+            color: black;
+        }
+
+        .product-info {
+            padding: 25px;
+        }
+
+        .product-info h3 {
+            color: var(--neon-green);
+            margin-bottom: 15px;
+            font-size: 20px;
+            font-weight: 700;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .product-desc {
+            color: #00ff88;
+            font-size: 14px;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            min-height: 60px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(0, 255, 0, 0.3);
+        }
+
+        .price {
+            color: var(--neon-green);
+            font-weight: 800;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .rating {
+            color: var(--neon-green);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: rgba(0, 255, 0, 0.1);
+            padding: 6px 12px;
+            border: 1px solid var(--neon-green);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .product-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .product-features span {
+            background: rgba(0, 255, 0, 0.1);
+            color: #00ff88;
+            padding: 8px 16px;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(0, 255, 0, 0.3);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .product-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .buy-now {
+            flex: 1;
+            background: transparent;
+            color: var(--neon-green);
+            border: 2px solid var(--neon-green);
+            padding: 15px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: 'Orbitron', sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .buy-now::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 0, 0.2), transparent);
+            transition: left 0.6s;
+        }
+
+        .buy-now:hover::before {
+            left: 100%;
+        }
+
+        .buy-now:hover {
+            background: var(--neon-green);
+            color: black;
+            box-shadow: 0 0 20px var(--neon-green);
+        }
+
+        .reviews-btn {
+            width: 55px;
+            background: rgba(0, 255, 0, 0.1);
+            color: var(--neon-green);
+            border: 2px solid var(--neon-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 20px;
+        }
+
+        .reviews-btn:hover {
+            background: var(--neon-green);
+            color: black;
+        }
+
+        /* Services Section */
+        .services-section {
+            padding: 80px 20px;
+            background: black;
+            margin: 60px auto;
+            max-width: 1400px;
+            border: 2px solid var(--neon-green);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .service-card {
+            background: rgba(0, 0, 0, 0.9);
+            border: 2px solid var(--neon-green);
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 0 30px rgba(0, 255, 0, 0.4);
+            border-color: var(--matrix-green);
+        }
+
+        .service-icon {
+            font-size: 50px;
+            color: var(--neon-green);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            color: var(--neon-green);
+            margin-bottom: 15px;
+            font-size: 22px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .service-card p {
+            color: #00ff88;
+            line-height: 1.6;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Customer Reviews Section */
+        .reviews-section {
+            padding: 80px 20px;
+            background: black;
+            margin: 60px auto;
+            max-width: 1400px;
+            border: 2px solid var(--neon-green);
+        }
+
+        .reviews-slider-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+            margin-top: 40px;
+        }
+
+        .reviews-slider {
+            display: flex;
+            transition: transform 0.5s ease;
+            width: 100%;
+        }
+
+        .review-slide {
+            min-width: 100%;
+            padding: 20px;
+        }
+
+        .review-card {
+            background: rgba(0, 0, 0, 0.9);
+            border: 2px solid var(--neon-green);
+            padding: 30px;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            box-shadow: 0 0 30px rgba(0, 255, 0, 0.3);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(0, 255, 0, 0.3);
+        }
+
+        .reviewer-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .reviewer-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: 2px solid var(--neon-green);
+            overflow: hidden;
+        }
+
+        .reviewer-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .reviewer-name {
+            color: var(--neon-green);
+            font-size: 20px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .review-date {
+            color: #00aa00;
+            font-size: 14px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .review-stars {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 20px;
+        }
+
+        .star {
+            color: var(--warning-yellow);
+            font-size: 20px;
+        }
+
+        .review-text {
+            color: #00ff88;
+            font-size: 16px;
+            line-height: 1.6;
+            font-family: 'JetBrains Mono', monospace;
+            margin-bottom: 20px;
+        }
+
+        .review-product {
+            color: var(--neon-green);
+            font-size: 14px;
+            font-family: 'JetBrains Mono', monospace;
+            padding: 8px 16px;
+            background: rgba(0, 255, 0, 0.1);
+            border: 1px solid var(--neon-green);
+            display: inline-block;
+        }
+
+        .reviews-slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.7);
+            color: var(--neon-green);
+            border: 2px solid var(--neon-green);
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            z-index: 3;
+        }
+
+        .reviews-slider-btn:hover {
+            background: var(--neon-green);
+            color: black;
+            box-shadow: 0 0 20px var(--neon-green);
+        }
+
+        .reviews-prev {
+            left: 20px;
+        }
+
+        .reviews-next {
+            right: 20px;
+        }
+
+        /* Footer */
+        .main-footer {
+            background: black;
+            padding: 60px 20px 30px;
+            border-top: 2px solid var(--neon-green);
+            margin-top: 100px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            max-width: 1400px;
+            margin: 0 auto 50px;
+        }
+
+        .footer-column h4 {
+            color: var(--neon-green);
+            margin-bottom: 25px;
+            font-size: 22px;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 15px;
+        }
+
+        .footer-column ul li a {
+            color: #00ff88;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 0;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--neon-green);
+            text-shadow: 0 0 10px var(--neon-green);
+        }
+
+        .footer-logo {
+            width: 120px;
+            height: auto;
+            margin-bottom: 20px;
+            border: 2px solid var(--neon-green);
+            box-shadow: 0 0 20px rgba(0, 255, 0, 0.3);
+            filter: hue-rotate(90deg);
+        }
+
+        /* Chat Bot */
+        .chat-bot {
+            position: fixed;
+            bottom: 35px;
+            right: 35px;
+            background: transparent;
+            color: var(--neon-green);
+            width: 65px;
+            height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1000;
+            border: 2px solid var(--neon-green);
+            transition: all 0.3s;
+            animation: pulse 2s infinite;
+        }
+
+        .chat-bot:hover {
+            background: var(--neon-green);
+            color: black;
+            box-shadow: 0 0 30px var(--neon-green);
+            transform: scale(1.2);
+        }
+
+        .chat-bot i {
+            font-size: 28px;
+        }
+
+        /* Order Modal */
+        .order-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            backdrop-filter: blur(10px);
+        }
+
+        .order-modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: black;
+            width: 90%;
+            max-width: 500px;
+            border: 2px solid var(--neon-green);
+            box-shadow: 0 0 40px rgba(0, 255, 0, 0.5);
+            padding: 30px;
+        }
+
+        .order-modal h3 {
+            color: var(--neon-green);
+            margin-bottom: 25px;
+            text-align: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 24px;
+            text-transform: uppercase;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #00ff88;
+            margin-bottom: 8px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid var(--neon-green);
+            color: var(--neon-green);
+            font-family: 'JetBrains Mono', monospace;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--matrix-green);
+            box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 15px;
+            background: transparent;
+            color: var(--neon-green);
+            border: 2px solid var(--neon-green);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover {
+            background: var(--neon-green);
+            color: black;
+            box-shadow: 0 0 20px var(--neon-green);
+        }
+
+        /* Payment Gateway Modal */
+        .payment-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.98);
+            z-index: 3000;
+        }
+
+        .payment-modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: black;
+        }
+
+        .payment-modal iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Product Details Modal */
+        .product-details-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            backdrop-filter: blur(10px);
+        }
+
+        .product-details-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: black;
+            width: 90%;
+            max-width: 600px;
+            border: 2px solid var(--neon-green);
+            box-shadow: 0 0 40px rgba(0, 255, 0, 0.5);
+            padding: 30px;
+        }
+
+        /* Image Viewer Modal */
+        .image-viewer-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.98);
+            z-index: 4000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .image-viewer-content {
+            position: relative;
+            max-width: 90%;
+            max-height: 90%;
+        }
+
+        .image-viewer-content img {
+            width: 100%;
+            height: auto;
+            max-height: 80vh;
+            border: 2px solid var(--neon-green);
+            box-shadow: 0 0 40px rgba(0, 255, 0, 0.5);
+        }
+
+        .close-viewer {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--danger-red);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            font-size: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 4001;
+        }
+
+        /* Reviews Modal */
+        .reviews-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            backdrop-filter: blur(10px);
+        }
+
+        .reviews-modal-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: black;
+            width: 90%;
+            max-width: 800px;
+            border: 2px solid var(--neon-green);
+            box-shadow: 0 0 40px rgba(0, 255, 0, 0.5);
+            padding: 30px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .reviews-modal-content h3 {
+            color: var(--neon-green);
+            margin-bottom: 25px;
+            text-align: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 24px;
+            text-transform: uppercase;
+        }
+
+        .review-item {
+            background: rgba(0, 0, 0, 0.8);
+            border: 1px solid var(--neon-green);
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .review-name {
+            color: var(--neon-green);
+            font-weight: bold;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .review-date {
+            color: #00aa00;
+            font-size: 14px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .review-stars {
+            color: var(--warning-yellow);
+            margin-bottom: 10px;
+        }
+
+        .review-text {
+            color: #00ff88;
+            line-height: 1.5;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Website Info Button */
+        .website-info-btn {
+            position: fixed;
+            bottom: 35px;
+            right: 120px;
+            background: transparent;
+            color: var(--neon-green);
+            text-decoration: none;
+            padding: 18px 28px;
+            border-radius: 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            z-index: 1000;
+            border: 2px solid var(--neon-green);
+            transition: all 0.3s;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            backdrop-filter: blur(10px);
+            background: rgba(0, 0, 0, 0.7);
+            cursor: pointer;
+        }
+
+        .website-info-btn:hover {
+            background: var(--neon-green);
+            color: black;
+            box-shadow: 0 0 30px var(--neon-green);
+            transform: translateY(-5px);
+        }
+
+        .website-info-btn i {
+            font-size: 28px;
+        }
+
+        /* Website Info Modal */
+        .website-info-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            backdrop-filter: blur(10px);
+        }
+
+        .website-info-content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: black;
+            width: 90%;
+            max-width: 600px;
+            border: 2px solid var(--neon-green);
+            box-shadow: 0 0 40px rgba(0, 255, 0, 0.5);
+            padding: 30px;
+            text-align: center;
+        }
+
+        .website-info-content h3 {
+            color: var(--neon-green);
+            margin-bottom: 25px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 24px;
+            text-transform: uppercase;
+        }
+
+        .website-logo-large {
+            width: 200px;
+            height: auto;
+            margin: 0 auto 30px;
+            border: 2px solid var(--neon-green);
+            box-shadow: 0 0 30px rgba(0, 255, 0, 0.5);
+            filter: hue-rotate(90deg);
+        }
+
+        .website-info-content p {
+            color: #00ff88;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { 
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to { 
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .main-header {
+                flex-direction: column;
+                padding: 15px;
+                gap: 20px;
+            }
+            
+            .menu {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 10px;
+            }
+            
+            .section-header h2 {
+                font-size: 2.5rem;
+            }
+            
+            .website-info-btn {
+                right: 100px;
+                bottom: 100px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .menu a {
+                padding: 10px 15px;
+                font-size: 14px;
+            }
+            
+            .section-header h2 {
+                font-size: 2.5rem;
+            }
+            
+            .telegram-float span {
+                display: none;
+            }
+            
+            .telegram-float {
+                padding: 15px;
+                bottom: 25px;
+                left: 25px;
+            }
+            
+            .website-info-btn {
+                padding: 15px;
+                bottom: 25px;
+                right: 90px;
+            }
+            
+            .website-info-btn span {
+                display: none;
+            }
+            
+            .chat-bot {
+                bottom: 25px;
+                right: 25px;
+            }
+            
+            .proof-amount {
+                font-size: 24px;
+            }
+            
+            .proof-details {
+                font-size: 16px;
+            }
+            
+            .proof-image {
+                width: 200px;
+                height: 200px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .section-header h2 {
+                font-size: 2rem;
+            }
+            
+            .product-actions {
+                flex-direction: column;
+            }
+            
+            .reviews-btn {
+                width: 100%;
+                padding: 15px;
+            }
+            
+            .proof-image {
+                width: 150px;
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Matrix Rain Effect -->
+    <canvas id="matrixRain" class="matrix-rain"></canvas>
+
+    <!-- Crypto Terminal -->
+    <div class="crypto-terminal">
+        <div class="terminal-line">
+            [SYSTEM] BLACK VAULT ONLINE • SECURE CONNECTION ESTABLISHED • [BTC: $46,128.42 ↗] • [ETH: $2,512.76 ↗] • [24H VOLUME: $32.4B] • [LIVE TRANSACTIONS: PROCESSING] • [SECURITY: MAXIMUM] • [USERS ONLINE: 1,243] • 
+        </div>
+    </div>
+
+    <!-- Image Viewer Modal -->
+    <div id="imageViewerModal" class="image-viewer-modal">
+        <div class="image-viewer-content">
+            <img id="viewerImage" src="" alt="Viewer Image">
+            <button class="close-viewer" onclick="closeImageViewer()">&times;</button>
+        </div>
+    </div>
+
+    <!-- Welcome Popup -->
+    <div id="welcome-popup" class="popup-overlay">
+        <div class="popup-content">
+            <div class="popup-header">
+                <h2 class="glitch">BLACK VAULT INITIALIZED</h2>
+                <button class="close-popup">&times;</button>
+            </div>
+            <div class="popup-body">
+                <img src="https://th.bing.com/th/id/OIP.OpMjD5FAxDAx6gvdDyPDfgHaEc?w=180&h=108&c=7&qlt=90&bgcl=a42bf2&r=0&o=6&cb=ucfimg1&pid=13.1" 
+                     alt="Black Vault Logo" class="popup-image">
+                <div class="popup-text">
+                    <h3>ACCESS GRANTED<span class="terminal-cursor"></span></h3>
+                    <p>ENTERING SECURE FINANCIAL NETWORK<span class="terminal-cursor"></span></p>
+                    <ul>
+                        <li>INSTANT MONEY FLIPPING ACTIVE<span class="terminal-cursor"></span></li>
+                        <li>ANONYMOUS TRANSACTIONS ENABLED<span class="terminal-cursor"></span></li>
+                        <li>MILITARY-GRADE ENCRYPTION LOADED<span class="terminal-cursor"></span></li>
+                        <li>24/7 SUPPORT SYSTEM ONLINE<span class="terminal-cursor"></span></li>
+                        <li>GLOBAL NETWORK CONNECTED<span class="terminal-cursor"></span></li>
+                        <li>3-DAY GUARANTEE ACTIVATED<span class="terminal-cursor"></span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="popup-footer">
+                <button id="confirm-btn" class="confirm-btn">
+                    <i class="fas fa-terminal"></i> ENTER TERMINAL
+                </button>
+                <p class="disclaimer">[WARNING] ACCESS RESTRICTED TO 18+ • BY PROCEEDING YOU AGREE TO OUR TERMS</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="main-content" style="display: none;">
+        <!-- Telegram Floating Button -->
+        <a href="https://t.me/blackvault" target="_blank" class="telegram-float">
+            <i class="fab fa-telegram"></i>
+            <span>SUPPORT</span>
+        </a>
+
+        <!-- Website Info Button -->
+        <button class="website-info-btn" onclick="openWebsiteInfo()">
+            <i class="fas fa-info-circle"></i>
+            <span>ABOUT</span>
+        </button>
+
+        <!-- Chat Bot -->
+        <div class="chat-bot" onclick="openChat()">
+            <i class="fas fa-robot"></i>
+        </div>
+
+        <!-- Header -->
+        <header class="main-header">
+            <div class="logo">
+                <a href="#">
+                    <img src="https://th.bing.com/th/id/OIP.OpMjD5FAxDAx6gvdDyPDfgHaEc?w=180&h=108&c=7&qlt=90&bgcl=a42bf2&r=0&o=6&cb=ucfimg1&pid=13.1" 
+                         alt="Black Vault Logo" class="logo-img">
+                </a>
+            </div>
+            <nav class="center-nav">
+                <ul class="menu">
+                    <li><a href="#"><i class="fas fa-home"></i> HOME</a></li>
+                    <li><a href="#payment-proofs"><i class="fas fa-receipt"></i> PROOFS</a></li>
+                    <li><a href="#products"><i class="fas fa-shopping-cart"></i> PRODUCTS</a></li>
+                    <li><a href="#services"><i class="fas fa-briefcase"></i> SERVICES</a></li>
+                    <li><a href="#customer-reviews"><i class="fas fa-star"></i> REVIEWS</a></li>
+                    <li><a href="#contact"><i class="fas fa-headset"></i> SUPPORT</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Payment Proofs Slider -->
+        <section id="payment-proofs" class="payment-proofs-section">
+            <div class="section-header">
+                <h2>PAYMENT PROOFS</h2>
+                <p>REAL TRANSACTION CONFIRMATIONS FROM VERIFIED CLIENTS - CLICK ON IMAGES TO VIEW</p>
+            </div>
+            
+            <div class="proofs-slider-container">
+                <div class="proofs-slider">
+                    <?php
+                    // Generate payment proof slides
+                    $methods = ['CashApp', 'PayPal', 'Bitcoin', 'Ethereum', 'Bank Transfer', 'Western Union', 'MoneyGram', 'Zelle'];
+                    $amounts = ['$500', '$1,000', '$2,500', '$5,000', '$7,500', '$10,000', '$15,000', '$20,000', '$25,000', '$50,000'];
+                    $dates = ['2024-01-15', '2024-01-20', '2024-01-25', '2024-02-01', '2024-02-05', '2024-02-10', '2024-02-15', '2024-02-20', '2024-02-25', '2024-03-01'];
+                    $names = ['John D.', 'Mike T.', 'Sarah J.', 'Alex R.', 'David K.', 'Lisa M.', 'Robert B.', 'Emma W.', 'James L.', 'Anna S.'];
+                    
+                    for ($i = 1; $i <= 15; $i++):
+                        $method = $methods[array_rand($methods)];
+                        $amount = $amounts[array_rand($amounts)];
+                        $date = $dates[array_rand($dates)];
+                        $name = $names[array_rand($names)];
+                    ?>
+                    <div class="proof-slide">
+                        <div class="proof-card">
+                            <div class="proof-image" onclick="openImageViewer('https://th.bing.com/th/id/OIP.OpMjD5FAxDAx6gvdDyPDfgHaEc?w=180&h=108&c=7&qlt=90&bgcl=a42bf2&r=0&o=6&cb=ucfimg1&pid=13.1')">
+                                <img src="https://th.bing.com/th/id/OIP.OpMjD5FAxDAx6gvdDyPDfgHaEc?w=180&h=108&c=7&qlt=90&bgcl=a42bf2&r=0&o=6&cb=ucfimg1&pid=13.1" 
+                                     alt="Payment Proof">
+                            </div>
+                            <div class="proof-amount"><?= $amount ?></div>
+                            <div class="proof-details">
+                                Method: <?= $method ?> • Date: <?= $date ?> • Client: <?= $name ?>
+                            </div>
+                            <div class="proof-status">
+                                <i class="fas fa-check-circle"></i> TRANSACTION CONFIRMED • CLICK IMAGE TO VIEW
+                            </div>
+                        </div>
+                    </div>
+                    <?php endfor; ?>
+                </div>
+                <button class="proof-slider-btn proof-prev">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="proof-slider-btn proof-next">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section id="products" class="products-section">
+            <div class="section-header">
+                <h2>FLIPPING PROTOCOLS</h2>
+                <p>SELECT YOUR PREFERRED MONEY FLIPPING METHOD</p>
+            </div>
+            
+            <div class="products-grid">
+                <?php
+                // Product Data with logo image
+                $products = [
+                    [
+                        'id' => 1,
+                        'title' => 'CASHAPP PROTOCOL',
+                        'badge' => 'ACTIVE',
+                        'price' => '$100 - $10,000',
+                        'rating' => 4.9,
+                        'description' => 'INSTANT CASHAPP BALANCE FLIPPING • 24H PROCESSING • SECURE TRANSACTIONS',
+                        'features' => ['3-DAY WARRANTY', 'INSTANT PROCESS', 'VERIFIED'],
+                        'image' => 'https://th.bing.com/th/id/OIP.OpMjD5FAxDAx6gvdDyPDfgHaEc?w=180&h=108&c=7&qlt=90&bgcl=a42bf2&r=0&o=6&cb=ucfimg1&pid=13.1',
+                        'full_description' => 'Complete CashApp balance flipping service with instant processing. Our protocol ensures secure transactions with military-grade encryption. Process takes 24 hours maximum with 100% success rate. Includes 3-day money-back guarantee and 24/7 customer support.'
+                    ],
+                    [
+                        'id' => 2,
+                        'title' => 'PAYPAL PROTOCOL',
+                        'badge' => 'SECURE',
+                        'price' => '$200 - $5,000',
+                        'rating' => 4.8,
+                        'description' => 'SECURE PAYPAL FLIPPING • ANONYMOUS TRANSACTIONS • INSTANT WITHDRAWAL',
+                        'features' => ['ANONYMOUS', 'FAST WITHDRAWAL', 'SECURE'],
+                        'image' => 'https://th.bing.com/th/id/OIP.OpMjD5FAxDAx6gvdDyPDfgHaEc?w=180&h=108&c=7&qlt=90&bgcl=a42bf2&r=0&o=6&cb=ucfimg1&pid=13.1',
+                        'full_description' => 'Secure PayPal money flipping with anonymous transactions. Instant withdrawal processing with guaranteed delivery. Includes fraud protection and 24/7 support team. Suitable for international transfers with zero logs policy.'
+                    ],
+                    [
+                        'id' => 3,
+                        'title' => 'BITCOIN PROTOCOL',
+                        'badge' => 'CRYPTO',
+                        'price' => '$500 - $25,000',
+                        'rating' => 4.8,
+                        'description' => 'CRYPTO FLIPPING • FAST BLOCKCHAIN TRANSFERS • SECURE WALLETS',
+                        'features' => ['BLOCKCHAIN', 'FAST', 'ANONYMOUS'],
+                        'image' => 'https://th.bing.com/th/id/OIP.OpMjD5FAxDAx6gvdDyPDfgHaEc?w=180&h=108&c=7&qlt=90&bgcl=a42bf2&r=0&o=6&cb=ucfimg1&pid=13.1',
+                        'full_description' => 'Bitcoin cryptocurrency flipping with fast blockchain transfers. Complete wallet security with multi-signature protection. 24/7 trading available with high liquidity pools. Includes cold storage protection and instant settlement.'
+                    ],
+                    [
+                        'id' => 4,
+                        'title' => 'BANK WIRE PROTOCOL',
+                        'badge' => 'PREMIUM',
+                        'price' => '$1,000 - $50,000',
+                        'rating' => 4.9,
+                        'description' => 'SECURE BANK TRANSFERS • HIGH LIMIT PROCESSING • BANK-LEVEL SECURITY',
+                        'features' => ['HIGH LIMIT', 'SECURE', 'FAST'],
+                        'image' => 'https://th.bing.com/th/id/OIP.OpMjD5FAxDAx6gvdDyPDfgHaEc?w=180&h=108&c=7&qlt=90&bgcl=a42bf2&r=0&o=6&cb=ucfimg1&pid=13.1',
+                        'full_description' => 'Premium bank wire transfer flipping service. High limits available with guaranteed processing. Bank-level security with encrypted transactions. Fast completion within 24-48 hours. Includes full documentation and support.'
+                    ],
+                    [
+                        'id' => 5,
+                        'title' => 'WESTERN UNION',
+                        'badge' => 'GLOBAL',
+                        'price' => '$500 - $20,000',
+                        'rating' => 4.7,
+                        'description' => 'GLOBAL TRANSFERS • INSTANT PROCESSING WORLDWIDE • SECURE DELIVERY',
+                        'features' => ['WORLDWIDE', '24/7 SUPPORT', 'INSTANT'],
+                        'image' => 'https://th.bing.com/th/id/OIP.OpMjD5FAxDAx6gvdDyPDfgHaEc?w=180&h=108&c=7&qlt=90&bgcl=a42bf2&r=0&o=6&cb=ucfimg1&pid=13.1',
+                        'full_description' => 'Western Union global money transfer flipping. Worldwide coverage with instant processing. Multiple pickup locations available. Secure encrypted delivery with guaranteed completion. Includes tracking and verification.'
+                    ],
+                    [
+                        'id' => 6,
+                        'title' => 'ETHEREUM PROTOCOL',
+                        'badge' => 'SMART',
+                        'price' => '$300 - $15,000',
+                        'rating' => 4.7,
+                        'description' => 'ETHEREUM SMART CONTRACT FLIPPING • GUARANTEED RETURNS • SECURE',
+                        'features' => ['SMART CONTRACT', 'SECURE', 'GUARANTEED'],
+                        'image' => 'https://th.bing.com/th/id/OIP.OpMjD5FAxDAx6gvdDyPDfgHaEc?w=180&h=108&c=7&qlt=90&bgcl=a42bf2&r=0&o=6&cb=ucfimg1&pid=13.1',
+                        'full_description' => 'Ethereum smart contract-based flipping with guaranteed returns. Automated processes with transparent blockchain verification. Includes gas fee optimization and instant settlements. Multi-wallet support available.'
+                    ],
+                    [
+                        'id' => 7,
+                        'title' => 'MONEYGRAM PROTOCOL',
+                        'badge' => 'EXPRESS',
+                        'price' => '$400 - $12,000',
+                        'rating' => 4.6,
+                        'description' => 'FAST MONEYGRAM TRANSFERS • GUARANTEED DELIVERY • WORLDWIDE COVERAGE',
+                        'features' => ['GUARANTEED', 'FAST', 'GLOBAL'],
+                        'image' => 'https://th.bing.com/th/id/OIP.OpMjD5FAxDAx6gvdDyPDfgHaEc?w=180&h=108&c=7&qlt=90&bgcl=a42bf2&r=0&o=6&cb=ucfimg1&pid=13.1',
+                        'full_description' => 'MoneyGram express money transfer flipping service. Guaranteed delivery with worldwide coverage. Fast processing within hours. Multiple currency support with competitive rates. Includes SMS notifications.'
+                    ],
+                    [
+                        'id' => 8,
+                        'title' => 'ZELLE PROTOCOL',
+                        'badge' => 'INSTANT',
+                        'price' => '$150 - $8,000',
+                        'rating' => 4.8,
+                        'description' => 'SECURE ZELLE TRANSFERS • INSTANT CONFIRMATION • GUARANTEED DELIVERY',
+                        'features' => ['INSTANT', 'SECURE', 'GUARANTEED'],
+                        'image' => 'https://th.bing.com/th/id/OIP.OpMjD5FAxDAx6gvdDyPDfgHaEc?w=180&h=108&c=7&qlt=90&bgcl=a42bf2&r=0&o=6&cb=ucfimg1&pid=13.1',
+                        'full_description' => 'Zelle instant money transfer flipping with guaranteed delivery. US-based service with instant confirmation. Secure encrypted transactions with bank-level protection. 24/7 customer support available.'
+                    ],
+                    [
+                        'id' => 9,
+                        'title' => 'GIFT CARDS PROTOCOL',
+                        'badge' => 'EASY',
+                        'price' => '$50 - $5,000',
+                        'rating' => 4.5,
+                        'description' => 'GIFT CARD FLIPPING • MULTIPLE BRANDS AVAILABLE • EASY PROCESS',
+                        'features' => ['MULTIPLE BRANDS', 'EASY', 'FAST'],
+                        'image' => 'https://th.bing.com/th/id/OIP.OpMjD5FAxDAx6gvdDyPDfgHaEc?w=180&h=108&c=7&qlt=90&bgcl=a42bf2&r=0&o=6&cb=ucfimg1&pid=13.1',
+                        'full_description' => 'Gift card flipping service for multiple brands including Amazon, Walmart, Target, and more. Easy process with instant conversion. High payout rates with quick processing. Includes bulk processing options.'
+                    ],
+                    [
+                        'id' => 10,
+                        'title' => 'CRYPTO WALLET PROTOCOL',
+                        'badge' => 'ADVANCED',
+                        'price' => '$1,000 - $100,000',
+                        'rating' => 4.9,
+                        'description' => 'COMPLETE CRYPTO WALLET FLIPPING SERVICE • HIGH RETURNS • ADVANCED SECURITY',
+                        'features' => ['COMPLETE PACKAGE', 'ADVANCED', 'SECURE'],
+                        'image' => 'https://th.bing.com/th/id/OIP.OpMjD5FAxDAx6gvdDyPDfgHaEc?w=180&h=108&c=7&qlt=90&bgcl=a42bf2&r=0&o=6&cb=ucfimg1&pid=13.1',
+                        'full_description' => 'Complete cryptocurrency wallet flipping package. Supports multiple coins including BTC, ETH, LTC, XRP, and more. Advanced security with cold storage options. High returns with professional trading algorithms. 24/7 monitoring included.'
+                    ],
+                    [
+                        'id' => 11,
+                        'title' => 'BANK CHECK PROTOCOL',
+                        'badge' => 'CLASSIC',
+                        'price' => '$250 - $10,000',
+                        'rating' => 4.7,
+                        'description' => 'AUTHENTIC BANK CHECKS • GUARANTEED CLEARANCE • SECURE DELIVERY',
+                        'features' => ['GUARANTEED', 'AUTHENTIC', 'SECURE'],
+                        'image' => 'https://th.bing.com/th/id/OIP.OpMjD5FAxDAx6gvdDyPDfgHaEc?w=180&h=108&c=7&qlt=90&bgcl=a42bf2&r=0&o=6&cb=ucfimg1&pid=13.1',
+                        'full_description' => 'Authentic bank check flipping with guaranteed clearance. Secure delivery with tracking. Includes verification and authentication services. Suitable for both personal and business checks. Fast processing with high success rate.'
+                    ],
+                    [
+                        'id' => 12,
+                        'title' => 'CLONED CARDS PACKAGE',
+                        'badge' => 'PREMIUM',
+                        'price' => '$300 - $15,000',
+                        'rating' => 4.9,
+                        'description' => 'PREMIUM CLONED CARDS • HIGH BALANCE • PIN INCLUDED • WORLDWIDE USE',
+                        'features' => ['PIN INCLUDED', 'WORLDWIDE', 'HIGH BALANCE'],
+                        'image' => 'https://th.bing.com/th/id/OIP.OpMjD5FAxDAx6gvdDyPDfgHaEc?w=180&h=108&c=7&qlt=90&bgcl=a42bf2&r=0&o=6&cb=ucfimg1&pid=13.1',
+                        'full_description' => 'Premium cloned credit/debit cards with high balance. PIN included for ATM access. Worldwide usability with chip and PIN technology. Includes 3-day warranty and 24/7 support. Compatible with all major ATM networks.'
+                    ]
+                ];
+
+                foreach ($products as $product): ?>
+                <div class="product-card">
+                    <div class="product-badge"><?= $product['badge'] ?></div>
+                    <div class="product-image">
+                        <img src="<?= $product['image'] ?>" alt="<?= $product['title'] ?>">
+                        <div class="product-overlay">
+                            <button class="quick-view" data-id="<?= $product['id'] ?>">
+                                <i class="fas fa-eye"></i> VIEW DETAILS
+                            </button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3><?= $product['title'] ?></h3>
+                        <p class="product-desc"><?= $product['description'] ?></p>
+                        <div class="product-meta">
+                            <span class="price">
+                                <i class="fas fa-coins"></i> <?= $product['price'] ?>
+                            </span>
+                            <span class="rating">
+                                <i class="fas fa-star"></i> <?= $product['rating'] ?>/5
+                            </span>
+                        </div>
+                        <div class="product-features">
+                            <?php foreach ($product['features'] as $feature): ?>
+                            <span><i class="fas fa-check"></i> <?= $feature ?></span>
+                            <?php endforeach; ?>
+                        </div>
+                        <div class="product-actions">
+                            <a href="javascript:void(0)" class="buy-now" data-product='<?= json_encode($product) ?>'>
+                                <i class="fas fa-shopping-cart"></i> INITIATE FLIP
+                            </a>
+                            <button class="reviews-btn" title="View Reviews" data-id="<?= $product['id'] ?>">
+                                <i class="fas fa-comment"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <?php endforeach; ?>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="services-section">
+            <div class="section-header">
+                <h2>SERVICE PROTOCOLS</h2>
+                <p>PREMIUM SECURITY AND PROCESSING FEATURES</p>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>MAXIMUM ENCRYPTION</h3>
+                    <p>MILITARY-GRADE ENCRYPTION FOR ALL TRANSACTIONS</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3>INSTANT PROCESSING</h3>
+                    <p>24-HOUR PROCESSING WITH REAL-TIME UPDATES</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-user-secret"></i>
+                    </div>
+                    <h3>FULL ANONYMITY</h3>
+                    <p>ZERO LOG POLICY • COMPLETE PRIVACY</p>
+                </div>
+                
+                <div class="service-card">
+                    <div class="service-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3>GLOBAL NETWORK</h3>
+                    <p>SERVING 150+ COUNTRIES WORLDWIDE</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Customer Reviews Section -->
+        <section id="customer-reviews" class="reviews-section">
+            <div class="section-header">
+                <h2>CUSTOMER REVIEWS</h2>
+                <p>WHAT OUR CLIENTS SAY ABOUT BLACK VAULT</p>
+            </div>
+            
+            <div class="reviews-slider-container">
+                <div class="reviews-slider">
+                    <?php
+                    // Generate 20+ customer reviews with 6-8 stars
+                    $reviewNames = ['John D.', 'Mike T.', 'Sarah J.', 'Alex R.', 'David K.', 'Lisa M.', 'Robert B.', 'Emma W.', 'James L.', 'Anna S.', 'Michael P.', 'Jennifer L.', 'Chris T.', 'Amanda R.', 'Daniel M.', 'Jessica K.', 'Kevin B.', 'Michelle S.', 'Steven L.', 'Rachel G.', 'Brian C.', 'Nicole M.', 'Jason W.', 'Emily P.', 'Matthew R.'];
+                    $reviewProducts = ['CASHAPP PROTOCOL', 'PAYPAL PROTOCOL', 'BITCOIN PROTOCOL', 'BANK WIRE PROTOCOL', 'WESTERN UNION', 'ETHEREUM PROTOCOL', 'MONEYGRAM PROTOCOL', 'ZELLE PROTOCOL', 'GIFT CARDS PROTOCOL', 'CRYPTO WALLET PROTOCOL'];
+                    $reviewComments = [
+                        'Excellent service! Money arrived within 24 hours as promised. Very professional and secure.',
+                        'Best flipping service I\'ve ever used. Highly recommended for anyone looking for secure transactions.',
+                        '100% legit. Received my funds without any issues. Customer support was exceptional.',
+                        'Professional team, excellent communication throughout the process. Will use again!',
+                        'Secure and anonymous. Exactly what I was looking for. Fast processing and great support.',
+                        'Perfect service for my needs. Will be a regular customer. The encryption is top-notch.',
+                        'Highly reliable service. Exceeded my expectations. The 3-day guarantee gives peace of mind.',
+                        'Fast processing and transparent updates. The team kept me informed at every step.',
+                        'Excellent value for money. The returns were better than expected. Very satisfied!',
+                        'Secure transactions and instant support. Very impressed with the professionalism.',
+                        'Worldwide service worked perfectly for my international transfers. Highly recommended!',
+                        'The anonymous feature is exactly what I needed. Zero logs policy gives confidence.',
+                        'Military-grade encryption ensures complete security. Trustworthy service overall.',
+                        'Quick turnaround time and excellent customer service. Will definitely return.',
+                        'The platform is user-friendly and the process is straightforward. Great experience!',
+                        'Received my funds faster than expected. The team is very responsive on Telegram.',
+                        'Professional and discreet service. Perfect for confidential transactions.',
+                        'The multi-currency support is fantastic. Handled my various needs perfectly.',
+                        '24/7 support is a lifesaver. Got help immediately when I needed it.',
+                        'The verification process is smooth and the payouts are consistent. Very reliable.'
+                    ];
+                    
+                    for ($i = 0; $i < 25; $i++):
+                        $name = $reviewNames[$i % count($reviewNames)];
+                        $product = $reviewProducts[array_rand($reviewProducts)];
+                        $comment = $reviewComments[array_rand($reviewComments)];
+                        $stars = rand(6, 8); // 6-8 stars
+                        $date = date('Y-m-d', strtotime('-'.rand(1, 30).' days'));
+                    ?>
+                    <div class="review-slide">
+                        <div class="review-card">
+                            <div class="review-header">
+                                <div class="reviewer-info">
+                                    <div class="reviewer-avatar">
+                                        <img src="https://th.bing.com/th/id/OIP.OpMjD5FAxDAx6gvdDyPDfgHaEc?w=180&h=108&c=7&qlt=90&bgcl=a42bf2&r=0&o=6&cb=ucfimg1&pid=13.1" alt="<?= $name ?>">
+                                    </div>
+                                    <div>
+                                        <div class="reviewer-name"><?= $name ?></div>
+                                        <div class="review-date"><?= $date ?></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="review-stars">
+                                <?php for ($j = 0; $j < $stars; $j++): ?>
+                                <span class="star">★</span>
+                                <?php endfor; ?>
+                                <?php for ($j = $stars; $j < 10; $j++): ?>
+                                <span class="star" style="color: #444;">☆</span>
+                                <?php endfor; ?>
+                                <span style="color: var(--neon-green); margin-left: 10px;"><?= $stars ?>/10</span>
+                            </div>
+                            <div class="review-text">"<?= $comment ?>"</div>
+                            <div class="review-product">Service Used: <?= $product ?></div>
+                        </div>
+                    </div>
+                    <?php endfor; ?>
+                </div>
+                <button class="reviews-slider-btn reviews-prev">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="reviews-slider-btn reviews-next">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="main-footer" id="contact">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <img src="https://th.bing.com/th/id/OIP.OpMjD5FAxDAx6gvdDyPDfgHaEc?w=180&h=108&c=7&qlt=90&bgcl=a42bf2&r=0&o=6&cb=ucfimg1&pid=13.1" 
+                         alt="Black Vault Logo" class="footer-logo">
+                    <h4>BLACK VAULT</h4>
+                    <p style="color: #00ff88; line-height: 1.6; margin-bottom: 20px;">
+                        SECURE FINANCIAL NETWORK • ANONYMOUS TRANSACTIONS • INSTANT PROCESSING
+                    </p>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>SYSTEM NAVIGATION</h4>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-home"></i> Home Terminal</a></li>
+                        <li><a href="#payment-proofs"><i class="fas fa-receipt"></i> Payment Proofs</a></li>
+                        <li><a href="#products"><i class="fas fa-shopping-cart"></i> Flipping Protocols</a></li>
+                        <li><a href="#services"><i class="fas fa-briefcase"></i> Service Protocols</a></li>
+                        <li><a href="#customer-reviews"><i class="fas fa-star"></i> Customer Reviews</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>SUPPORT SYSTEM</h4>
+                    <ul>
+                        <li><a href="mailto:support@blackvault.com"><i class="fas fa-envelope"></i> support@blackvault.com</a></li>
+                        <li><a href="https://t.me/blackvault" target="_blank"><i class="fab fa-telegram"></i> Telegram Support</a></li>
+                        <li><a href="#"><i class="fas fa-headset"></i> 24/7 Live Support</a></li>
+                        <li><a href="#" onclick="openChat()"><i class="fas fa-robot"></i> AI Assistant</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4>SECURITY PROTOCOLS</h4>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-file-contract"></i> Terms of Service</a></li>
+                        <li><a href="#"><i class="fas fa-shield-alt"></i> Privacy Policy</a></li>
+                        <li><a href="#"><i class="fas fa-gavel"></i> Legal Disclaimer</a></li>
+                        <li><a href="#"><i class="fas fa-user-shield"></i> Security Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div style="text-align: center; padding-top: 30px; border-top: 1px solid rgba(0, 255, 0, 0.2); color: #00aa00; font-size: 14px;">
+                <p>© 2024 BLACK VAULT SYSTEM • ALL RIGHTS ENCRYPTED • SECURE CONNECTION ESTABLISHED</p>
+            </div>
+        </footer>
+
+        <!-- Order Modal -->
+        <div id="orderModal" class="order-modal">
+            <div class="order-modal-content">
+                <h3>INITIATE FLIP PROTOCOL<span class="terminal-cursor"></span></h3>
+                <form id="orderForm">
+                    <div class="form-group">
+                        <label for="userEmail">EMAIL ADDRESS:</label>
+                        <input type="email" id="userEmail" class="form-control" required 
+                               placeholder="ENTER YOUR EMAIL">
+                    </div>
+                    <div class="form-group">
+                        <label for="telegramUsername">TELEGRAM USERNAME/LINK:</label>
+                        <input type="text" id="telegramUsername" class="form-control" required 
+                               placeholder="@username OR t.me/username">
+                    </div>
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-lock"></i> PROCEED TO SECURE PAYMENT
+                    </button>
+                </form>
+                <button onclick="closeOrderModal()" style="width: 100%; margin-top: 15px; padding: 10px; background: transparent; color: var(--danger-red); border: 1px solid var(--danger-red); cursor: pointer;">
+                    CANCEL
+                </button>
+            </div>
+        </div>
+
+        <!-- Payment Gateway Modal -->
+        <div id="paymentModal" class="payment-modal">
+            <div class="payment-modal-content">
+                <iframe id="paymentFrame" src="" frameborder="0"></iframe>
+                <button onclick="closePaymentModal()" style="position: fixed; top: 20px; right: 20px; background: var(--danger-red); color: white; border: none; padding: 10px 20px; cursor: pointer; z-index: 3001;">
+                    CLOSE
+                </button>
+            </div>
+        </div>
+
+        <!-- Product Details Modal -->
+        <div id="productDetailsModal" class="product-details-modal">
+            <div class="product-details-content">
+                <h3 id="productDetailsTitle"></h3>
+                <div id="productDetailsContent"></div>
+                <button onclick="closeProductDetails()" style="width: 100%; margin-top: 20px; padding: 10px; background: transparent; color: var(--danger-red); border: 1px solid var(--danger-red); cursor: pointer;">
+                    CLOSE
+                </button>
+            </div>
+        </div>
+
+        <!-- Reviews Modal -->
+        <div id="reviewsModal" class="reviews-modal">
+            <div class="reviews-modal-content">
+                <h3>CUSTOMER REVIEWS</h3>
+                <div id="reviewsList"></div>
+                <button onclick="closeReviewsModal()" style="width: 100%; margin-top: 20px; padding: 10px; background: transparent; color: var(--danger-red); border: 1px solid var(--danger-red); cursor: pointer;">
+                    CLOSE
+                </button>
+            </div>
+        </div>
+
+        <!-- Website Info Modal -->
+        <div id="websiteInfoModal" class="website-info-modal">
+            <div class="website-info-content">
+                <img src="https://th.bing.com/th/id/OIP.OpMjD5FAxDAx6gvdDyPDfgHaEc?w=180&h=108&c=7&qlt=90&bgcl=a42bf2&r=0&o=6&cb=ucfimg1&pid=13.1" 
+                     alt="Black Vault Logo" class="website-logo-large">
+                <h3>BLACK VAULT FINANCIAL NETWORK</h3>
+                <p>
+                    Welcome to Black Vault - the most secure and reliable money flipping service on the dark web. 
+                    Established in 2019, we have processed over $50M in transactions with 99.8% success rate.
+                </p>
+                <p>
+                    Our platform uses military-grade encryption, anonymous transactions, and zero-log policy to 
+                    ensure complete privacy and security for all our clients.
+                </p>
+                <p>
+                    <strong>Features:</strong><br>
+                    • 24/7 Customer Support<br>
+                    • 3-Day Money-Back Guarantee<br>
+                    • Global Network (150+ Countries)<br>
+                    • Instant Processing<br>
+                    • Anonymous Transactions<br>
+                    • Multi-Currency Support
+                </p>
+                <button onclick="closeWebsiteInfo()" style="width: 100%; margin-top: 20px; padding: 12px; background: transparent; color: var(--danger-red); border: 1px solid var(--danger-red); cursor: pointer;">
+                    CLOSE
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Matrix Rain Effect
+        const canvas = document.getElementById('matrixRain');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const letters = '01';
+        const fontSize = 14;
+        const columns = canvas.width / fontSize;
+        const drops = [];
+
+        for(let i = 0; i < columns; i++) {
+            drops[i] = 1;
+        }
+
+        function drawMatrix() {
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.05)';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            
+            ctx.fillStyle = '#0F0';
+            ctx.font = fontSize + 'px monospace';
+
+            for(let i = 0; i < drops.length; i++) {
+                const text = letters[Math.floor(Math.random() * letters.length)];
+                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                
+                if(drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    drops[i] = 0;
+                }
+                drops[i]++;
+            }
+        }
+
+        setInterval(drawMatrix, 50);
+
+        // Payment Proofs Slider
+        class ProofsSlider {
+            constructor() {
+                this.slider = document.querySelector('.proofs-slider');
+                this.slides = document.querySelectorAll('.proof-slide');
+                this.prevBtn = document.querySelector('.proof-prev');
+                this.nextBtn = document.querySelector('.proof-next');
+                this.currentSlide = 0;
+                this.interval = null;
+                this.init();
+            }
+
+            init() {
+                this.prevBtn.addEventListener('click', () => this.prev());
+                this.nextBtn.addEventListener('click', () => this.next());
+                
+                this.startAutoSlide();
+                
+                this.slider.addEventListener('mouseenter', () => this.stopAutoSlide());
+                this.slider.addEventListener('mouseleave', () => this.startAutoSlide());
+            }
+
+            updateSlider() {
+                this.slider.style.transform = `translateX(-${this.currentSlide * 100}%)`;
+            }
+
+            next() {
+                this.currentSlide = (this.currentSlide + 1) % this.slides.length;
+                this.updateSlider();
+            }
+
+            prev() {
+                this.currentSlide = (this.currentSlide - 1 + this.slides.length) % this.slides.length;
+                this.updateSlider();
+            }
+
+            startAutoSlide() {
+                this.stopAutoSlide();
+                this.interval = setInterval(() => this.next(), 2000); // Change every 2 seconds
+            }
+
+            stopAutoSlide() {
+                if (this.interval) {
+                    clearInterval(this.interval);
+                    this.interval = null;
+                }
+            }
+        }
+
+        // Customer Reviews Slider
+        class ReviewsSlider {
+            constructor() {
+                this.slider = document.querySelector('.reviews-slider');
+                this.slides = document.querySelectorAll('.review-slide');
+                this.prevBtn = document.querySelector('.reviews-prev');
+                this.nextBtn = document.querySelector('.reviews-next');
+                this.currentSlide = 0;
+                this.interval = null;
+                this.init();
+            }
+
+            init() {
+                this.prevBtn.addEventListener('click', () => this.prev());
+                this.nextBtn.addEventListener('click', () => this.next());
+                
+                this.startAutoSlide();
+                
+                this.slider.addEventListener('mouseenter', () => this.stopAutoSlide());
+                this.slider.addEventListener('mouseleave', () => this.startAutoSlide());
+            }
+
+            updateSlider() {
+                this.slider.style.transform = `translateX(-${this.currentSlide * 100}%)`;
+            }
+
+            next() {
+                this.currentSlide = (this.currentSlide + 1) % this.slides.length;
+                this.updateSlider();
+            }
+
+            prev() {
+                this.currentSlide = (this.currentSlide - 1 + this.slides.length) % this.slides.length;
+                this.updateSlider();
+            }
+
+            startAutoSlide() {
+                this.stopAutoSlide();
+                this.interval = setInterval(() => this.next(), 3000); // Change every 3 seconds
+            }
+
+            stopAutoSlide() {
+                if (this.interval) {
+                    clearInterval(this.interval);
+                    this.interval = null;
+                }
+            }
+        }
+
+        // Product Data
+        const products = {
+            1: {
+                title: "CASHAPP PROTOCOL",
+                description: "INSTANT CASHAPP BALANCE FLIPPING • 24H PROCESSING • SECURE TRANSACTIONS",
+                price: "$100 - $10,000",
+                features: [
+                    "24-HOUR PROCESSING GUARANTEE",
+                    "100% ANONYMOUS TRANSACTIONS",
+                    "3-DAY MONEY-BACK WARRANTY",
+                    "INSTANT CUSTOMER SUPPORT",
+                    "MILITARY-GRADE ENCRYPTION",
+                    "NO VERIFICATION REQUIRED"
+                ],
+                rating: 4.9,
+                orders: 5689,
+                image: "https://th.bing.com/th/id/OIP.OpMjD5FAxDAx6gvdDyPDfgHaEc?w=180&h=108&c=7&qlt=90&bgcl=a42bf2&r=0&o=6&cb=ucfimg1&pid=13.1",
+                full_description: "Complete CashApp balance flipping service with instant processing. Our protocol ensures secure transactions with military-grade encryption. Process takes 24 hours maximum with 100% success rate. Includes 3-day money-back guarantee and 24/7 customer support."
+            },
+            2: {
+                title: "PAYPAL PROTOCOL",
+                description: "SECURE PAYPAL FLIPPING • ANONYMOUS TRANSACTIONS • INSTANT WITHDRAWAL",
+                price: "$200 - $5,000",
+                features: [
+                    "ANONYMOUS PAYPAL TRANSACTIONS",
+                    "INSTANT WITHDRAWAL PROCESSING",
+                    "24/7 LIVE CUSTOMER SUPPORT",
+                    "SECURE ENCRYPTED TRANSFERS",
+                    "MONEY-BACK GUARANTEE",
+                    "GLOBAL COVERAGE"
+                ],
+                rating: 4.8,
+                orders: 4123,
+                image: "https://th.bing.com/th/id/OIP.OpMjD5FAxDAx6gvdDyPDfgHaEc?w=180&h=108&c=7&qlt=90&bgcl=a42bf2&r=0&o=6&cb=ucfimg1&pid=13.1",
+                full_description: "Secure PayPal money flipping with anonymous transactions. Instant withdrawal processing with guaranteed delivery. Includes fraud protection and 24/7 support team. Suitable for international transfers with zero logs policy."
+            },
+            3: {
+                title: "BITCOIN PROTOCOL",
+                description: "CRYPTO FLIPPING • FAST BLOCKCHAIN TRANSFERS • SECURE WALLETS",
+                price: "$500 - $25,000",
+                features: [
+                    "FAST BLOCKCHAIN TRANSFERS",
+                    "SECURE CRYPTO WALLETS",
+                    "24/7 TRADING AVAILABLE",
+                    "HIGH LIQUIDITY",
+                    "ANONYMOUS TRANSACTIONS",
+                    "INSTANT SETTLEMENT"
+                ],
+                rating: 4.8,
+                orders: 4123,
+                image: "https://th.bing.com/th/id/OIP.OpMjD5FAxDAx6gvdDyPDfgHaEc?w=180&h=108&c=7&qlt=90&bgcl=a42bf2&r=0&o=6&cb=ucfimg1&pid=13.1",
+                full_description: "Bitcoin cryptocurrency flipping with fast blockchain transfers. Complete wallet security with multi-signature protection. 24/7 trading available with high liquidity pools. Includes cold storage protection and instant settlement."
+            },
+            4: {
+                title: "BANK WIRE PROTOCOL",
+                description: "SECURE BANK TRANSFERS • HIGH LIMIT PROCESSING • BANK-LEVEL SECURITY",
+                price: "$1,000 - $50,000",
+                features: [
+                    "HIGH LIMITS AVAILABLE",
+                    "GUARANTEED PROCESSING",
+                    "SECURE ENCRYPTED TRANSFERS",
+                    "FAST COMPLETION",
+                    "24/7 SUPPORT",
+                    "BANK-LEVEL SECURITY"
+                ],
+                rating: 4.9,
+                orders: 1234,
+                image: "https://th.bing.com/th/id/OIP.OpMjD5FAxDAx6gvdDyPDfgHaEc?w=180&h=108&c=7&qlt=90&bgcl=a42bf2&r=0&o=6&cb=ucfimg1&pid=13.1",
+                full_description: "Premium bank wire transfer flipping service. High limits available with guaranteed processing. Bank-level security with encrypted transactions. Fast completion within 24-48 hours. Includes full documentation and support."
+            },
+            5: {
+                title: "WESTERN UNION",
+                description: "GLOBAL TRANSFERS • INSTANT PROCESSING WORLDWIDE • SECURE DELIVERY",
+                price: "$500 - $20,000",
+                features: [
+                    "WORLDWIDE COVERAGE",
+                    "INSTANT PROCESSING",
+                    "24/7 CUSTOMER SUPPORT",
+                    "SECURE ENCRYPTED TRANSFERS",
+                    "GUARANTEED DELIVERY",
+                    "MULTIPLE PICKUP LOCATIONS"
+                ],
+                rating: 4.7,
+                orders: 2345,
+                image: "https://th.bing.com/th/id/OIP.OpMjD5FAxDAx6gvdDyPDfgHaEc?w=180&h=108&c=7&qlt=90&bgcl=a42bf2&r=0&o=6&cb=ucfimg1&pid=13.1",
+                full_description: "Western Union global money transfer flipping. Worldwide coverage with instant processing. Multiple pickup locations available. Secure encrypted delivery with guaranteed completion. Includes tracking and verification."
+            },
+            6: {
+                title: "ETHEREUM PROTOCOL",
+                description: "ETHEREUM SMART CONTRACT FLIPPING • GUARANTEED RETURNS • SECURE",
+                price: "$300 - $15,000",
+                features: [
+                    "SMART CONTRACT BASED",
+                    "GUARANTEED RETURNS",
+                    "FAST PROCESSING",
+                    "SECURE TRANSACTIONS",
+                    "24/7 SUPPORT",
+                    "TRANSPARENT BLOCKCHAIN"
+                ],
+                rating: 4.7,
+                orders: 2789,
+                image: "https://th.bing.com/th/id/OIP.OpMjD5FAxDAx6gvdDyPDfgHaEc?w=180&h=108&c=7&qlt=90&bgcl=a42bf2&r=0&o=6&cb=ucfimg1&pid=13.1",
+                full_description: "Ethereum smart contract-based flipping with guaranteed returns. Automated processes with transparent blockchain verification. Includes gas fee optimization and instant settlements. Multi-wallet support available."
+            },
+            7: {
+                title: "MONEYGRAM PROTOCOL",
+                description: "FAST MONEYGRAM TRANSFERS • GUARANTEED DELIVERY • WORLDWIDE COVERAGE",
+                price: "$400 - $12,000",
+                features: [
+                    "GUARANTEED DELIVERY",
+                    "WORLDWIDE COVERAGE",
+                    "FAST PROCESSING",
+                    "SECURE TRANSFERS",
+                    "24/7 SUPPORT",
+                    "MULTIPLE PICKUP OPTIONS"
+                ],
+                rating: 4.6,
+                orders: 1987,
+                image: "https://th.bing.com/th/id/OIP.OpMjD5FAxDAx6gvdDyPDfgHaEc?w=180&h=108&c=7&qlt=90&bgcl=a42bf2&r=0&o=6&cb=ucfimg1&pid=13.1",
+                full_description: "MoneyGram express money transfer flipping service. Guaranteed delivery with worldwide coverage. Fast processing within hours. Multiple currency support with competitive rates. Includes SMS notifications."
+            },
+            8: {
+                title: "ZELLE PROTOCOL",
+                description: "SECURE ZELLE TRANSFERS • INSTANT CONFIRMATION • GUARANTEED DELIVERY",
+                price: "$150 - $8,000",
+                features: [
+                    "INSTANT CONFIRMATION",
+                    "GUARANTEED DELIVERY",
+                    "SECURE TRANSFERS",
+                    "24/7 SUPPORT",
+                    "MONEY-BACK GUARANTEE",
+                    "US COVERAGE"
+                ],
+                rating: 4.8,
+                orders: 3124,
+                image: "https://th.bing.com/th/id/OIP.OpMjD5FAxDAx6gvdDyPDfgHaEc?w=180&h=108&c=7&qlt=90&bgcl=a42bf2&r=0&o=6&cb=ucfimg1&pid=13.1",
+                full_description: "Zelle instant money transfer flipping with guaranteed delivery. US-based service with instant confirmation. Secure encrypted transactions with bank-level protection. 24/7 customer support available."
+            },
+            9: {
+                title: "GIFT CARDS PROTOCOL",
+                description: "GIFT CARD FLIPPING • MULTIPLE BRANDS AVAILABLE • EASY PROCESS",
+                price: "$50 - $5,000",
+                features: [
+                    "MULTIPLE BRANDS AVAILABLE",
+                    "EASY PROCESS",
+                    "FAST CONVERSION",
+                    "SECURE TRANSACTIONS",
+                    "24/7 SUPPORT",
+                    "INSTANT DELIVERY"
+                ],
+                rating: 4.5,
+                orders: 2123,
+                image: "https://th.bing.com/th/id/OIP.OpMjD5FAxDAx6gvdDyPDfgHaEc?w=180&h=108&c=7&qlt=90&bgcl=a42bf2&r=0&o=6&cb=ucfimg1&pid=13.1",
+                full_description: "Gift card flipping service for multiple brands including Amazon, Walmart, Target, and more. Easy process with instant conversion. High payout rates with quick processing. Includes bulk processing options."
+            },
+            10: {
+                title: "CRYPTO WALLET PROTOCOL",
+                description: "COMPLETE CRYPTO WALLET FLIPPING SERVICE • HIGH RETURNS • ADVANCED SECURITY",
+                price: "$1,000 - $100,000",
+                features: [
+                    "COMPLETE SERVICE PACKAGE",
+                    "HIGH RETURNS",
+                    "ADVANCED SECURITY",
+                    "24/7 MONITORING",
+                    "PROFESSIONAL SUPPORT",
+                    "MULTI-WALLET SUPPORT"
+                ],
+                rating: 4.9,
+                orders: 987,
+                image: "https://th.bing.com/th/id/OIP.OpMjD5FAxDAx6gvdDyPDfgHaEc?w=180&h=108&c=7&qlt=90&bgcl=a42bf2&r=0&o=6&cb=ucfimg1&pid=13.1",
+                full_description: "Complete cryptocurrency wallet flipping package. Supports multiple coins including BTC, ETH, LTC, XRP, and more. Advanced security with cold storage options. High returns with professional trading algorithms. 24/7 monitoring included."
+            },
+            11: {
+                title: "BANK CHECK PROTOCOL",
+                description: "AUTHENTIC BANK CHECKS • GUARANTEED CLEARANCE • SECURE DELIVERY",
+                price: "$250 - $10,000",
+                features: [
+                    "GUARANTEED CLEARANCE",
+                    "AUTHENTIC CHECKS",
+                    "FAST PROCESSING",
+                    "SECURE DELIVERY",
+                    "24/7 SUPPORT",
+                    "BANK VERIFICATION"
+                ],
+                rating: 4.7,
+                orders: 1567,
+                image: "https://th.bing.com/th/id/OIP.OpMjD5FAxDAx6gvdDyPDfgHaEc?w=180&h=108&c=7&qlt=90&bgcl=a42bf2&r=0&o=6&cb=ucfimg1&pid=13.1",
+                full_description: "Authentic bank check flipping with guaranteed clearance. Secure delivery with tracking. Includes verification and authentication services. Suitable for both personal and business checks. Fast processing with high success rate."
+            },
+            12: {
+                title: "CLONED CARDS PACKAGE",
+                description: "PREMIUM CLONED CARDS • HIGH BALANCE • PIN INCLUDED • WORLDWIDE USE",
+                price: "$300 - $15,000",
+                features: [
+                    "HIGH BALANCE CARDS AVAILABLE",
+                    "WORLDWIDE USABILITY",
+                    "PIN INCLUDED",
+                    "3-DAY WARRANTY",
+                    "24/7 SUPPORT",
+                    "ATM COMPATIBLE"
+                ],
+                rating: 4.9,
+                orders: 4890,
+                image: "https://th.bing.com/th/id/OIP.OpMjD5FAxDAx6gvdDyPDfgHaEc?w=180&h=108&c=7&qlt=90&bgcl=a42bf2&r=0&o=6&cb=ucfimg1&pid=13.1",
+                full_description: "Premium cloned credit/debit cards with high balance. PIN included for ATM access. Worldwide usability with chip and PIN technology. Includes 3-day warranty and 24/7 support. Compatible with all major ATM networks."
+            }
+        };
+
+        // Order and Payment System
+        let currentProduct = null;
+
+        function openOrderModal(product) {
+            currentProduct = typeof product === 'string' ? JSON.parse(product) : product;
+            const modal = document.getElementById('orderModal');
+            
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+            
+            // Add typing effect
+            const inputs = document.querySelectorAll('.form-control');
+            inputs.forEach(input => {
+                input.value = '';
+            });
+        }
+
+        function closeOrderModal() {
+            document.getElementById('orderModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+            currentProduct = null;
+        }
+
+        function openPaymentModal() {
+            const modal = document.getElementById('paymentModal');
+            const iframe = document.getElementById('paymentFrame');
+            
+            // Open the payment gateway without showing domain
+            iframe.src = 'https://account.cropty.io/chianxunit';
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+            
+            // Add loading effect
+            showNotification('INITIATING SECURE PAYMENT GATEWAY...', 'info');
+        }
+
+        function closePaymentModal() {
+            document.getElementById('paymentModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+            document.getElementById('paymentFrame').src = '';
+            
+            // Show completion message
+            setTimeout(() => {
+                showNotification('PAYMENT PROCESS INITIATED • CHECK TELEGRAM FOR INSTRUCTIONS', 'success');
+            }, 500);
+        }
+
+        // Image Viewer
+        function openImageViewer(imageSrc) {
+            const modal = document.getElementById('imageViewerModal');
+            const image = document.getElementById('viewerImage');
+            
+            image.src = imageSrc;
+            modal.style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeImageViewer() {
+            document.getElementById('imageViewerModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Website Info Modal
+        function openWebsiteInfo() {
+            document.getElementById('websiteInfoModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeWebsiteInfo() {
+            document.getElementById('websiteInfoModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Product Details Modal
+        function openProductDetails(productId) {
+            const product = products[productId];
+            if (!product) return;
+            
+            const modal = document.getElementById('productDetailsModal');
+            const title = document.getElementById('productDetailsTitle');
+            const content = document.getElementById('productDetailsContent');
+            
+            title.textContent = product.title;
+            content.innerHTML = `
+                <div style="margin-bottom: 20px;">
+                    <img src="${product.image}" alt="${product.title}" style="width: 100%; height: 200px; object-fit: cover; margin-bottom: 20px; border: 2px solid var(--neon-green);">
+                    <div style="color: #00ff88; margin-bottom: 20px; line-height: 1.6;">${product.full_description}</div>
+                    <div style="color: var(--neon-green); font-size: 24px; margin-bottom: 20px;">${product.price}</div>
+                    <div style="color: #00ff00; margin-bottom: 20px;">
+                        <i class="fas fa-star"></i> Rating: ${product.rating}/5 (${product.orders} orders)
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <h4 style="color: var(--neon-green); margin-bottom: 10px;">Features:</h4>
+                        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                            ${product.features.map(feature => `
+                                <span style="background: rgba(0, 255, 0, 0.1); color: #00ff88; padding: 8px 16px; font-size: 13px; border: 1px solid rgba(0, 255, 0, 0.3);">
+                                    <i class="fas fa-check"></i> ${feature}
+                                </span>
+                            `).join('')}
+                        </div>
+                    </div>
+                    <button onclick="openOrderModal('${JSON.stringify(product).replace(/'/g, "\\'")}')" 
+                            style="background: transparent; color: var(--neon-green); border: 2px solid var(--neon-green); padding: 12px 30px; cursor: pointer; width: 100%; font-family: 'Orbitron', sans-serif;">
+                        <i class="fas fa-shopping-cart"></i> INITIATE FLIP
+                    </button>
+                </div>
+            `;
+            
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProductDetails() {
+            document.getElementById('productDetailsModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Reviews Modal
+        function openReviewsModal(productId) {
+            const product = products[productId];
+            if (!product) return;
+            
+            const modal = document.getElementById('reviewsModal');
+            const reviewsList = document.getElementById('reviewsList');
+            
+            // Generate random reviews
+            const names = ['John D.', 'Mike T.', 'Sarah J.', 'Alex R.', 'David K.', 'Lisa M.', 'Robert B.', 'Emma W.', 'James L.', 'Anna S.'];
+            const comments = [
+                'Excellent service! Money arrived within 24 hours as promised.',
+                'Very professional and secure. Will use again!',
+                'Best flipping service I\'ve ever used. Highly recommended!',
+                'Secure and anonymous. Exactly what I was looking for.',
+                'Fast processing and great customer support.',
+                '100% legit. Received my funds without any issues.',
+                'Professional team, excellent communication throughout.',
+                'Perfect service for my needs. Will be a regular customer.',
+                'Secure transactions and instant support. Very impressed!',
+                'Highly reliable service. Exceeded my expectations.'
+            ];
+            
+            let reviewsHTML = `
+                <div style="margin-bottom: 20px; color: var(--neon-green); font-family: 'Orbitron', sans-serif;">
+                    <h4>${product.title}</h4>
+                    <div style="color: #00ff00; margin-bottom: 20px;">
+                        <i class="fas fa-star"></i> Overall Rating: ${product.rating}/5
+                    </div>
+                </div>
+            `;
+            
+            // Generate 10+ random reviews
+            for (let i = 0; i < 15; i++) {
+                const name = names[Math.floor(Math.random() * names.length)];
+                const comment = comments[Math.floor(Math.random() * comments.length)];
+                const rating = Math.floor(Math.random() * 2) + 4; // 4-5 stars
+                const date = new Date();
+                date.setDate(date.getDate() - Math.floor(Math.random() * 30));
+                
+                const stars = '★'.repeat(rating) + '☆'.repeat(5 - rating);
+                
+                reviewsHTML += `
+                    <div class="review-item">
+                        <div class="review-header">
+                            <span class="review-name">${name}</span>
+                            <span class="review-date">${date.toLocaleDateString()}</span>
+                        </div>
+                        <div class="review-stars" style="color: var(--warning-yellow);">
+                            ${stars}
+                        </div>
+                        <div class="review-text">${comment}</div>
+                    </div>
+                `;
+            }
+            
+            reviewsList.innerHTML = reviewsHTML;
+            modal.style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeReviewsModal() {
+            document.getElementById('reviewsModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Handle order form submission
+        document.getElementById('orderForm')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('userEmail').value;
+            const telegram = document.getElementById('telegramUsername').value;
+            
+            if (!email || !telegram) {
+                showNotification('PLEASE FILL ALL REQUIRED FIELDS', 'danger');
+                return;
+            }
+            
+            // Save order data
+            const orderData = {
+                product: currentProduct ? currentProduct.title : 'Unknown Protocol',
+                email: email,
+                telegram: telegram,
+                timestamp: new Date().toISOString()
+            };
+            
+            localStorage.setItem('lastOrder', JSON.stringify(orderData));
+            
+            // Close order modal and open payment modal
+            closeOrderModal();
+            
+            // Show processing message
+            showNotification('PROCESSING ORDER • PREPARING PAYMENT GATEWAY...', 'info');
+            
+            // Open payment gateway after delay
+            setTimeout(() => {
+                openPaymentModal();
+            }, 2000);
+        });
+
+        // Notification System
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = 'notification';
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 30px;
+                background: rgba(0, 0, 0, 0.9);
+                color: #00ff00;
+                padding: 20px 30px;
+                border: 2px solid #00ff00;
+                font-family: 'Share Tech Mono', monospace;
+                z-index: 9999;
+                transform: translateX(150%);
+                transition: transform 0.4s;
+                max-width: 350px;
+                box-shadow: 0 0 20px rgba(0, 255, 0, 0.5);
+            `;
+            
+            if (type === 'success') {
+                notification.style.borderColor = '#00ff00';
+                notification.style.color = '#00ff00';
+            } else if (type === 'danger') {
+                notification.style.borderColor = '#ff0033';
+                notification.style.color = '#ff0033';
+            }
+            
+            notification.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : 'info-circle'}"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 10);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateX(150%)';
+                setTimeout(() => {
+                    notification.remove();
+                }, 400);
+            }, 4000);
+        }
+
+        // Welcome popup and initialization
+        document.addEventListener('DOMContentLoaded', function() {
+            const popup = document.getElementById('welcome-popup');
+            const confirmBtn = document.getElementById('confirm-btn');
+            const closeBtn = document.querySelector('.close-popup');
+            const mainContent = document.getElementById('main-content');
+            
+            // Show popup if first visit
+            if (!localStorage.getItem('blackVaultVisited')) {
+                popup.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            } else {
+                mainContent.style.display = 'block';
+                new ProofsSlider();
+                new ReviewsSlider();
+            }
+            
+            confirmBtn.addEventListener('click', function() {
+                this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> LOADING SYSTEM...';
+                
+                localStorage.setItem('blackVaultVisited', 'true');
+                
+                setTimeout(() => {
+                    popup.style.opacity = '0';
+                    popup.style.transform = 'scale(0.9)';
+                    
+                    setTimeout(() => {
+                        popup.style.display = 'none';
+                        document.body.style.overflow = 'auto';
+                        mainContent.style.display = 'block';
+                        mainContent.style.animation = 'fadeIn 0.8s ease';
+                        
+                        new ProofsSlider();
+                        new ReviewsSlider();
+                        
+                        // Show welcome notification
+                        setTimeout(() => {
+                            showNotification('SYSTEM INITIALIZED • WELCOME TO BLACK VAULT', 'success');
+                        }, 1000);
+                    }, 500);
+                }, 1500);
+            });
+            
+            closeBtn.addEventListener('click', function() {
+                popup.style.display = 'none';
+                document.body.style.overflow = 'auto';
+                mainContent.style.display = 'block';
+                mainContent.style.animation = 'fadeIn 0.8s ease';
+                new ProofsSlider();
+                new ReviewsSlider();
+            });
+            
+            // Buy Now buttons
+            document.querySelectorAll('.buy-now').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productData = this.getAttribute('data-product');
+                    openOrderModal(productData);
+                });
+            });
+            
+            // Reviews buttons
+            document.querySelectorAll('.reviews-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = this.getAttribute('data-id');
+                    openReviewsModal(productId);
+                });
+            });
+            
+            // Quick View buttons
+            document.querySelectorAll('.quick-view').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = this.getAttribute('data-id');
+                    openProductDetails(productId);
+                });
+            });
+            
+            // Payment proof images click
+            document.querySelectorAll('.proof-image').forEach(image => {
+                image.addEventListener('click', function() {
+                    const imgSrc = this.querySelector('img').src;
+                    openImageViewer(imgSrc);
+                });
+            });
+            
+            // Smooth scrolling
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 100,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+            
+            // Terminal cursor animation
+            const cursor = document.querySelector('.terminal-cursor');
+            if (cursor) {
+                setInterval(() => {
+                    cursor.style.opacity = cursor.style.opacity === '0' ? '1' : '0';
+                }, 500);
+            }
+            
+            // Matrix canvas resize
+            window.addEventListener('resize', function() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            });
+        });
+
+        // Global functions
+        window.openChat = function() {
+            showNotification('AI ASSISTANT COMING SOON • USE TELEGRAM FOR NOW', 'info');
+        };
+    </script>
+</body>
+</html>
